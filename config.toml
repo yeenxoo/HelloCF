@@ -1,0 +1,15 @@
+# 改完之後重啟 bot 生效：docker compose restart
+
+# 多久向 clist 抓一次比賽（clist 限制每分鐘 10 次，60 分鐘很安全）
+fetch_interval_minutes = 60
+
+# 開賽前多久提醒，單位 d / h / m
+remind_before = ["30m"]
+
+# 比賽名稱包含這些字（不分大小寫）就不提醒、也不出現在 /cf
+# Heuristic = AHC，Practice = CF 的練習賽
+# "Div. 1)" 和 "Div. 1," 只會比到純 Div. 1，"(Div. 1 + Div. 2)" 不受影響
+exclude = ["Heuristic", "Practice", "Div. 1)", "Div. 1,"]
+
+# 要在哪個頻道提醒、tag 哪個身分組，由各伺服器的管理員用 /init_setting 設定
+# （存在 data/guilds.json）
