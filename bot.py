@@ -33,7 +33,7 @@ with CONFIG_PATH.open("rb") as f:
     CONFIG = tomllib.load(f)
 
 OFFSETS = sorted((cl.parse_duration(s) for s in CONFIG["remind_before"]), reverse=True)
-EXCLUDE: list[str] = CONFIG.get("exclude", [])
+INCLUDE: list[str] = CONFIG["include"]
 FETCH_MINUTES: int = CONFIG.get("fetch_interval_minutes", 60)
 GRACE = 10 * 60  # a reminder later than this is skipped instead of sent
 TAIPEI = ZoneInfo("Asia/Taipei")
@@ -97,7 +97,7 @@ class HelloCF(discord.Client):
 
     def visible_contests(self) -> list[Contest]:
         now = int(time.time())
-        return [c for c in self.contests if c.start > now and not cl.is_excluded(c.name, EXCLUDE)]
+        return [c for c in self.contests if c.start > now and cl.is_wanted(c.name, INCLUDE)]
 
     # ---------- loops ----------
 

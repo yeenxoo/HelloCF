@@ -1,6 +1,7 @@
 """Fetching upcoming contests from clist.by and deciding which reminders are due."""
 
 import logging
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
@@ -39,9 +40,9 @@ def parse_duration(s: str) -> int:
     return int(s[:-1]) * units[s[-1]]
 
 
-def is_excluded(name: str, exclude: list[str]) -> bool:
-    low = name.lower()
-    return any(word.lower() in low for word in exclude)
+def is_wanted(name: str, include: list[str]) -> bool:
+    """True when the contest name matches one of the `include` regexes (case-insensitive)."""
+    return any(re.search(p, name, re.IGNORECASE) for p in include)
 
 
 async def fetch(session: aiohttp.ClientSession, username: str, api_key: str) -> list[Contest]:
